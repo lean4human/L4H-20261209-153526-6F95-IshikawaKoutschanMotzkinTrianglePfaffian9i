@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153526-6F95-IshikawaKoutschanMotzkinTrianglePfaffian9i",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $k$ and $r$, let $\\mathcal M^{(k)}_r$ count the paths from $(0,0)$ to $(r-1,k-1)$ with steps $(1,1)$, $(1,0)$ and $(1,-1)$ that stay on or above the horizontal axis.\n\nFor positive integers $k,n$, let $A$ be the skew-symmetric $2n\\times 2n$ matrix with entries $A_{ij}=(j-i)\\mathcal M^{(k)}_{i+j-2}$ for $1\\le i,j\\le 2n$ and $i\\ne j$, and $A_{ii}=0$. The Pfaffian is the signed sum over pair partitions of $\\{1,\\ldots,2n\\}$. List each pair increasingly and order the pairs by their first elements. The contribution of each partition is the sign of the resulting permutation times the product of the corresponding entries.\n\nThe conjecture asserts that for every such $k,n$,\n\n$$\n\\operatorname{Pf}(A)=\n\\begin{cases}\n\\displaystyle\\prod_{a=0}^{m-1}\\prod_{b=0}^{k-1}(4ka+2b+k)\n  & \\text{if } k\\mid n,\\quad m=n/k,\\\\[6pt]\n\\displaystyle\\left(\\prod_{b=1}^{\\lfloor k/2\\rfloor}\\frac{1}{2b-k}\\right)\n   \\prod_{a=0}^{m-1}\\prod_{b=1}^{k}(4ka+2b-k)\n  & \\text{if } k \\text{ is odd and } k\\mid n+\\lfloor k/2\\rfloor,\\quad\n      m=(n+\\lfloor k/2\\rfloor)/k,\\\\[6pt]\n0 & \\text{otherwise.}\n\\end{cases}\n$$",
+          "title": "Ishikawa–Koutschan Conjecture 9(i) on Pfaffians of the Motzkin triangle",
+          "value": "The conjecture predicts the signed value of a skew-symmetric Pfaffian from one column of the Motzkin triangle. It specifies its vanishing classes and a product in each remaining case, extending the evaluation for the ordinary Motzkin numbers."
+        },
+        "zh": {
+          "statement": "对正整数 $k,r$，记 $\\mathcal M^{(k)}_r$ 为从 $(0,0)$ 到 $(r-1,k-1)$ 的路径数。每步取 $(1,1)$、$(1,0)$ 或 $(1,-1)$，且路径始终在横轴上或其上方。\n\n对正整数 $k,n$，令 $A$ 为 $2n\\times 2n$ 反对称矩阵。当 $1\\le i,j\\le 2n$ 且 $i\\ne j$ 时，令 $A_{ij}=(j-i)\\mathcal M^{(k)}_{i+j-2}$，并令 $A_{ii}=0$。Pfaffian 是对 $\\{1,\\ldots,2n\\}$ 的所有两两配对取带符号的和。每对按从小到大排列，各对按较小元素排序。每项是所得排列的符号乘以对应矩阵元素的乘积。\n\n猜想断言对所有这样的 $k,n$，都有\n\n$$\n\\operatorname{Pf}(A)=\n\\begin{cases}\n\\displaystyle\\prod_{a=0}^{m-1}\\prod_{b=0}^{k-1}(4ka+2b+k)\n  & \\text{若 } k\\mid n,\\quad m=n/k,\\\\[6pt]\n\\displaystyle\\left(\\prod_{b=1}^{\\lfloor k/2\\rfloor}\\frac{1}{2b-k}\\right)\n   \\prod_{a=0}^{m-1}\\prod_{b=1}^{k}(4ka+2b-k)\n  & \\text{若 } k \\text{ 为奇数且 } k\\mid n+\\lfloor k/2\\rfloor,\\quad\n      m=(n+\\lfloor k/2\\rfloor)/k,\\\\[6pt]\n0 & \\text{其余情形。}\n\\end{cases}\n$$",
+          "title": "Ishikawa–Koutschan 猜想 9(i) 的 Motzkin 三角形 Pfaffian 公式",
+          "value": "猜想用 Motzkin 三角形的一列构造反对称矩阵，并预测其 Pfaffian 的带符号值。它给出零值的同余类及其余情形的乘积公式，推广普通 Motzkin 数的求值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Masao Ishikawa",
+          "Christoph Koutschan"
+        ],
+        "locator": "Section 6, Conjecture 9(i), PDF p. 6, left column. The paragraph immediately before the conjecture defines the Motzkin-triangle column.",
+        "path": "README.md",
+        "prior_credit": "Ishikawa and Koutschan prove the case k = 1 in Theorem 2, equation (4). The fixed TrureTuring declaration refutes part (i) as printed using k = n = 2.",
+        "revision": "7ee86ea73696b602040ce4c9fc48afde7cf30567",
+        "sha256": "1eaf5455fe89899c739d7bf86416994198caa7cf1823449d34fff43b04be8c5c"
+      },
+      "state": "preparing",
+      "target_digest": "d08b4ab9c3958dc9cda723be62d7fd56c24461c97870bf6b0b7a54dc2a904366"
+    }
+  }
 }
