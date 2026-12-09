@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "with steps $(1,1)$, $(1,0)$ and $(1,-1)$",
+      "id": "motzkin-steps",
+      "lean_fragment": "private def stepRise (s : Fin 3) : ℤ := 1 - (s.val : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $k$ and $r$, let $\\mathcal M^{(k)}_r$ count the paths from $(0,0)$ to $(r-1,k-1)$ with steps $(1,1)$, $(1,0)$ and $(1,-1)$ that stay on or above the horizontal axis.",
+      "id": "path-cardinality",
+      "lean_fragment": "private def motzkinTriangle (k i : ℕ) : ℕ :=\n  ((Finset.univ : Finset (Fin (i - 1) → Fin 3)).filter fun w =>\n    (∀ t ∈ Finset.range i, 0 ≤ heightAfter w t) ∧ heightAfter w (i - 1) = (k : ℤ) - 1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $k,n$, let $A$ be the skew-symmetric $2n\\times 2n$ matrix with entries $A_{ij}=(j-i)\\mathcal M^{(k)}_{i+j-2}$ for $1\\le i,j\\le 2n$ and $i\\ne j$, and $A_{ii}=0$.",
+      "id": "skew-matrix",
+      "lean_fragment": "private def pfaffianMatrix (k n : ℕ) : Matrix (Fin (2 * n)) (Fin (2 * n)) ℤ :=\n  fun p q => ((q.val : ℤ) - p.val) * motzkinTriangle k (p.val + q.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Pfaffian is the signed sum over pair partitions of $\\{1,\\ldots,2n\\}$. List each pair increasingly and order the pairs by their first elements. The contribution of each partition is the sign of the resulting permutation times the product of the corresponding entries.",
+      "id": "signed-pfaffian",
+      "lean_fragment": "private def normalizedListings (n : ℕ) : Finset (Equiv.Perm (Fin (2 * n))) :=\n  (Finset.univ : Finset (Equiv.Perm (Fin (2 * n)))).filter (fun σ =>\n    (∀ i : Fin n, σ ⟨2 * i.val, by omega⟩ < σ ⟨2 * i.val + 1, by omega⟩) ∧\n    ∀ i j : Fin n, i < j → σ ⟨2 * i.val, by omega⟩ < σ ⟨2 * j.val, by omega⟩)\n\n/-- The signed matching sum of Section 2, using one normalized listing per matching. -/\nprivate def pfaffian {R : Type*} [CommRing R] {n : ℕ}\n    (A : Matrix (Fin (2 * n)) (Fin (2 * n)) R) : R :=\n  ∑ σ ∈ normalizedListings n,\n    ((Equiv.Perm.sign σ : ℤ) : R) *\n      ∏ i : Fin n, A (σ ⟨2 * i.val, by omega⟩) (σ ⟨2 * i.val + 1, by omega⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every such $k,n$,\n\n$$\n\\operatorname{Pf}(A)=",
+      "id": "universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k n : ℕ, 0 < k → 0 < n → ((pfaffian (pfaffianMatrix k n) : ℤ) : ℚ) = printedValue k n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\displaystyle\\prod_{a=0}^{m-1}\\prod_{b=0}^{k-1}(4ka+2b+k)\n  & \\text{if } k\\mid n,\\quad m=n/k,",
+      "id": "divisible-branch",
+      "lean_fragment": "  if k ∣ n then\n    ∏ i ∈ Finset.range (n / k), ∏ j ∈ Finset.range k, (4 * (k : ℚ) * i + 2 * j + k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\displaystyle\\left(\\prod_{b=1}^{\\lfloor k/2\\rfloor}\\frac{1}{2b-k}\\right)\n   \\prod_{a=0}^{m-1}\\prod_{b=1}^{k}(4ka+2b-k)\n  & \\text{if } k \\text{ is odd and } k\\mid n+\\lfloor k/2\\rfloor,\\quad\n      m=(n+\\lfloor k/2\\rfloor)/k,",
+      "id": "odd-shifted-branch",
+      "lean_fragment": "  else if k % 2 = 1 ∧ k ∣ n + k / 2 then\n    (∏ j ∈ Finset.Icc 1 (k / 2), 1 / (2 * (j : ℚ) - k)) *\n      ∏ i ∈ Finset.range ((n + k / 2) / k), ∏ j ∈ Finset.Icc 1 k, (4 * (k : ℚ) * i + 2 * j - k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0 & \\text{otherwise.}",
+      "id": "zero-branch",
+      "lean_fragment": "  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both $k$ and $n$ are positive integers. The equality is over $\\mathbb Q$, with empty products equal to $1$. Take the first branch when $k\\mid n$. The two product branches overlap only when $k=1$, in which case they agree.",
+      "id": "overlap-and-codomain",
+      "lean_fragment": "private def printedValue (k n : ℕ) : ℚ :=\n  if k ∣ n then\n    ∏ i ∈ Finset.range (n / k), ∏ j ∈ Finset.range k, (4 * (k : ℚ) * i + 2 * j + k)\n  else if k % 2 = 1 ∧ k ∣ n + k / 2 then\n    (∏ j ∈ Finset.Icc 1 (k / 2), 1 / (2 * (j : ℚ) - k)) *\n      ∏ i ∈ Finset.range ((n + k / 2) / k), ∏ j ∈ Finset.Icc 1 k, (4 * (k : ℚ) * i + 2 * j - k)\n  else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7ee86ea73696b602040ce4c9fc48afde7cf30567",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the entire printed part (i) for positive k and n, using a finite Motzkin-path count, the signed matching sum, and the two prescribed products and zero case.",
+      "credit": "Masao Ishikawa and Christoph Koutschan posed Conjecture 9(i) in arXiv:1201.5253v2 and proved its k = 1 case in Theorem 2. The fixed TrureTuring result gives the later disproof of the printed part (i).",
+      "motivation": "The authors’ evaluation for the ordinary Motzkin numbers leads to the same question for every column of the Motzkin triangle. The conjecture predicts the signed Pfaffian and specifies when it vanishes.",
+      "statement": "For positive integers $k$ and $r$, let $\\mathcal M^{(k)}_r$ count the paths from $(0,0)$ to $(r-1,k-1)$ with steps $(1,1)$, $(1,0)$ and $(1,-1)$ that stay on or above the horizontal axis.\n\nFor positive integers $k,n$, let $A$ be the skew-symmetric $2n\\times 2n$ matrix with entries $A_{ij}=(j-i)\\mathcal M^{(k)}_{i+j-2}$ for $1\\le i,j\\le 2n$ and $i\\ne j$, and $A_{ii}=0$. The Pfaffian is the signed sum over pair partitions of $\\{1,\\ldots,2n\\}$. List each pair increasingly and order the pairs by their first elements. The contribution of each partition is the sign of the resulting permutation times the product of the corresponding entries.\n\nThe conjecture asserts that for every such $k,n$,\n\n$$\n\\operatorname{Pf}(A)=\n\\begin{cases}\n\\displaystyle\\prod_{a=0}^{m-1}\\prod_{b=0}^{k-1}(4ka+2b+k)\n  & \\text{if } k\\mid n,\\quad m=n/k,\\\\[6pt]\n\\displaystyle\\left(\\prod_{b=1}^{\\lfloor k/2\\rfloor}\\frac{1}{2b-k}\\right)\n   \\prod_{a=0}^{m-1}\\prod_{b=1}^{k}(4ka+2b-k)\n  & \\text{if } k \\text{ is odd and } k\\mid n+\\lfloor k/2\\rfloor,\\quad\n      m=(n+\\lfloor k/2\\rfloor)/k,\\\\[6pt]\n0 & \\text{otherwise.}\n\\end{cases}\n$$",
+      "title": "Ishikawa–Koutschan Conjecture 9(i) on Pfaffians of the Motzkin triangle"
+    },
+    "zh": {
+      "contribution": "Lean 命题用有限步序列计数和规范配对符号和，陈述所有正整数 k、n 下原印刷版第 (i) 项的两个乘积及其余情形的零值。",
+      "credit": "Masao Ishikawa 和 Christoph Koutschan 在 arXiv:1201.5253v2 提出猜想 9(i)，并在定理 2 证明 k = 1。固定的 TrureTuring 声明给出原印刷版第 (i) 项的后续否证。",
+      "motivation": "论文先求出普通 Motzkin 数对应的 Pfaffian，再将求值推广到 Motzkin 三角形的各列。猜想同时给出零值情形及其余情形的带符号乘积。",
+      "statement": "对正整数 $k,r$，记 $\\mathcal M^{(k)}_r$ 为从 $(0,0)$ 到 $(r-1,k-1)$ 的路径数。每步取 $(1,1)$、$(1,0)$ 或 $(1,-1)$，且路径始终在横轴上或其上方。\n\n对正整数 $k,n$，令 $A$ 为 $2n\\times 2n$ 反对称矩阵。当 $1\\le i,j\\le 2n$ 且 $i\\ne j$ 时，令 $A_{ij}=(j-i)\\mathcal M^{(k)}_{i+j-2}$，并令 $A_{ii}=0$。Pfaffian 是对 $\\{1,\\ldots,2n\\}$ 的所有两两配对取带符号的和。每对按从小到大排列，各对按较小元素排序。每项是所得排列的符号乘以对应矩阵元素的乘积。\n\n猜想断言对所有这样的 $k,n$，都有\n\n$$\n\\operatorname{Pf}(A)=\n\\begin{cases}\n\\displaystyle\\prod_{a=0}^{m-1}\\prod_{b=0}^{k-1}(4ka+2b+k)\n  & \\text{若 } k\\mid n,\\quad m=n/k,\\\\[6pt]\n\\displaystyle\\left(\\prod_{b=1}^{\\lfloor k/2\\rfloor}\\frac{1}{2b-k}\\right)\n   \\prod_{a=0}^{m-1}\\prod_{b=1}^{k}(4ka+2b-k)\n  & \\text{若 } k \\text{ 为奇数且 } k\\mid n+\\lfloor k/2\\rfloor,\\quad\n      m=(n+\\lfloor k/2\\rfloor)/k,\\\\[6pt]\n0 & \\text{其余情形。}\n\\end{cases}\n$$",
+      "title": "Ishikawa–Koutschan 猜想 9(i) 的 Motzkin 三角形 Pfaffian 公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153526-6F95-IshikawaKoutschanMotzkinTrianglePfaffian9i",
+  "review_scope": {
+    "boundary_cases": "At paper index zero the matrix coefficient is zero. At k = 1 the product branches coincide. The shifted branch has nonzero denominators by oddness, and all empty products equal one.",
+    "correspondence": {
+      "conclusion": "The signed Pfaffian of the displayed skew matrix equals the full three-case value as a rational number for every positive k and n.",
+      "correspondence": "Zero-based matrix indices preserve the paper subscript and signed coefficient. The two pairing filters give one signed term per pair partition. Inclusive and half-open index sets reproduce the exact product bounds.",
+      "definitions": "Section 2 defines the Pfaffian. Section 3 specifies the Motzkin step set and height constraint. Section 6 equation (10) and the paragraph before the conjecture identify the path endpoint and column.",
+      "hypotheses": "Positive natural numbers encode the positive integers k and n. The divisibility and parity tests select the printed formula under those positivity hypotheses.",
+      "reviewer": "site-review-SQAH17RX-acN_xbD1LSf3xXjA5DExJFDh78DXtZC-Vk",
+      "scope": "The target is the printed universal part (i). Section 6 places part (ii) in the right column and introduces it with a separate formula for sums of neighboring column entries.",
+      "source_statement": "arXiv:1201.5253v2, Section 6, Conjecture 9(i), PDF page 6 left column, from its positive-integer hypothesis through the final zero case."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sums, matrices, finite permutations and arithmetic. The proof citation refers separately to the fixed upstream TrureTuring result.",
+    "domains": "The parameters, path counts and bounds are natural numbers, prefixes and matrix entries are over the integers, and the matching sum is cast to the rationals before comparison.",
+    "nonvacuity": "The quantified domain contains every positive pair. The choices (2,2), (3,2) and (2,1) realize the first product, the odd shifted product and the residual zero case, respectively.",
+    "preparer": "site-publication-7ee86ea73696b602040ce4c9fc48afde7cf30567",
+    "reviewer": "site-review-SQAH17RX-acN_xbD1LSf3xXjA5DExJFDh78DXtZC-Vk",
+    "source_sha256": "1eaf5455fe89899c739d7bf86416994198caa7cf1823449d34fff43b04be8c5c",
+    "target_digest": "d08b4ab9c3958dc9cda723be62d7fd56c24461c97870bf6b0b7a54dc2a904366"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Masao Ishikawa",
+      "Christoph Koutschan"
+    ],
+    "locator": "Section 6, Conjecture 9(i), PDF p. 6, left column. The paragraph immediately before the conjecture defines the Motzkin-triangle column.",
+    "path": "README.md",
+    "prior_credit": "Ishikawa and Koutschan prove the case k = 1 in Theorem 2, equation (4). The fixed TrureTuring declaration refutes part (i) as printed using k = n = 2.",
+    "revision": "7ee86ea73696b602040ce4c9fc48afde7cf30567",
+    "sha256": "1eaf5455fe89899c739d7bf86416994198caa7cf1823449d34fff43b04be8c5c"
+  },
+  "source_digest": "1eaf5455fe89899c739d7bf86416994198caa7cf1823449d34fff43b04be8c5c",
+  "sources": {
+    "README.md": {
+      "sha256": "1eaf5455fe89899c739d7bf86416994198caa7cf1823449d34fff43b04be8c5c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Intervals\nimport Mathlib.Data.Matrix.Basic\nimport Mathlib.GroupTheory.Perm.Sign\nimport Mathlib.GroupTheory.Perm.Fin\nimport Mathlib.Tactic.NormNum\n\n/-!\nIshikawa and Koutschan, Zeilberger's Holonomic Ansatz for Pfaffians,\narXiv:1201.5253v2, Section 6, Conjecture 9(i).\n-/\n\nopen scoped BigOperators\n\n/-- The listing of a matching with each pair increasing and the pairs ordered by first entry. -/\nprivate def normalizedListings (n : ℕ) : Finset (Equiv.Perm (Fin (2 * n))) :=\n  (Finset.univ : Finset (Equiv.Perm (Fin (2 * n)))).filter (fun σ =>\n    (∀ i : Fin n, σ ⟨2 * i.val, by omega⟩ < σ ⟨2 * i.val + 1, by omega⟩) ∧\n    ∀ i j : Fin n, i < j → σ ⟨2 * i.val, by omega⟩ < σ ⟨2 * j.val, by omega⟩)\n\n/-- The signed matching sum of Section 2, using one normalized listing per matching. -/\nprivate def pfaffian {R : Type*} [CommRing R] {n : ℕ}\n    (A : Matrix (Fin (2 * n)) (Fin (2 * n)) R) : R :=\n  ∑ σ ∈ normalizedListings n,\n    ((Equiv.Perm.sign σ : ℤ) : R) *\n      ∏ i : Fin n, A (σ ⟨2 * i.val, by omega⟩) (σ ⟨2 * i.val + 1, by omega⟩)\n\n/-- The height change of a step: `0` is `U = (1,1)`, `1` is `H = (1,0)`, `2` is `D = (1,-1)`. -/\nprivate def stepRise (s : Fin 3) : ℤ := 1 - (s.val : ℤ)\n\n/-- The height of a step word after its first `t` steps. -/\nprivate def heightAfter {len : ℕ} (w : Fin len → Fin 3) (t : ℕ) : ℤ :=\n  ∑ i : Fin len, if i.val < t then stepRise (w i) else 0\n\n/-- `𝓜^{(k)}_i`: the number of Motzkin paths from `(0,0)` to `(i-1,k-1)`, that is, step words\nof length `i - 1` that never run below the axis and have final height `k - 1`. The value at `i = 0`\nenters the matrix only on the diagonal, where it is multiplied by `j - i = 0`. -/\nprivate def motzkinTriangle (k i : ℕ) : ℕ :=\n  ((Finset.univ : Finset (Fin (i - 1) → Fin 3)).filter fun w =>\n    (∀ t ∈ Finset.range i, 0 ≤ heightAfter w t) ∧ heightAfter w (i - 1) = (k : ℤ) - 1).card\n\n/-- The matrix `((j-i) 𝓜^{(k)}_{i+j-2})_{1 ≤ i,j ≤ 2n}`, indexed from zero. -/\nprivate def pfaffianMatrix (k n : ℕ) : Matrix (Fin (2 * n)) (Fin (2 * n)) ℤ :=\n  fun p q => ((q.val : ℤ) - p.val) * motzkinTriangle k (p.val + q.val)\n\n/-- The printed right-hand side of part (i). -/\nprivate def printedValue (k n : ℕ) : ℚ :=\n  if k ∣ n then\n    ∏ i ∈ Finset.range (n / k), ∏ j ∈ Finset.range k, (4 * (k : ℚ) * i + 2 * j + k)\n  else if k % 2 = 1 ∧ k ∣ n + k / 2 then\n    (∏ j ∈ Finset.Icc 1 (k / 2), 1 / (2 * (j : ℚ) - k)) *\n      ∏ i ∈ Finset.range ((n + k / 2) / k), ∏ j ∈ Finset.Icc 1 k, (4 * (k : ℚ) * i + 2 * j - k)\n  else 0\n\n/-- Part (i) of Conjecture 9, for all positive integers `k` and `n`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k n : ℕ, 0 < k → 0 < n → ((pfaffian (pfaffianMatrix k n) : ℤ) : ℚ) = printedValue k n\n",
+    "state": "preparing",
+    "target_digest": "d08b4ab9c3958dc9cda723be62d7fd56c24461c97870bf6b0b7a54dc2a904366"
+  },
+  "target_id": "proposition"
+}

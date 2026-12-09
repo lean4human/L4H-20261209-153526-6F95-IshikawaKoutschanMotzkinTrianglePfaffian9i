@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The three codes give distinct rises even at height zero, where the separate prefix filter excludes a down step that crosses the axis.",
+      "clause": "motzkin-steps",
+      "conclusion": "The word gives a path with exactly the permitted moves, and conversely the ordered moves of a path determine the word.",
+      "definitions": "Fin 3 represents the up, horizontal and down steps by integer increments 1, 0 and −1. The horizontal coordinate advances once per step.",
+      "dependencies": "The step function uses integer subtraction so that the code for a down step gives a negative rise.",
+      "hypotheses": "A complete path starts at height zero and is filtered by nonnegative prefix heights and terminal height k − 1.",
+      "nonvacuity": "The horizontal step is available at every nonnegative height, including along the all-horizontal path in the k = 1 column.",
+      "quantifiers": "For each positive column parameter k and positive path index r, every step position has one of the three permitted moves.",
+      "scope_and_credit": "Section 3, PDF p. 3, gives the three steps explicitly. Section 6 uses those steps for paths ending at the column height.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = 0 the auxiliary value is multiplied by zero at the only matrix position that accesses it, p = q = 0.",
+      "clause": "path-cardinality",
+      "conclusion": "The cardinality is the unweighted Motzkin triangle entry, with the manuscript index r represented by i in the definition.",
+      "definitions": "A word is a function from the steps indexed by Fin (i − 1) to the three step types, so each word is counted once.",
+      "dependencies": "Finite enumeration supplies all words and heightAfter sums the increments at positions strictly below the prefix length.",
+      "hypotheses": "The conjunction imposes every nonnegative prefix height and the specified final integer height k − 1.",
+      "nonvacuity": "For positive i the prefix range includes both endpoints. For i = 1 and k = 1 the filter accepts the empty word.",
+      "quantifiers": "For each positive index i the filter tests every prefix length t in 0 through i − 1 for each candidate word.",
+      "scope_and_credit": "Section 6, equation (10) and the paragraph before Conjecture 9, identify these counts with the odd column h(i,2k−1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct indices have p + q at least one. The only reference to the auxiliary zero-index count is the upper-left entry.",
+      "clause": "skew-matrix",
+      "conclusion": "Interchanging indices preserves the path count and negates the coefficient. Setting the indices equal gives the required zero diagonal.",
+      "definitions": "Writing p = i − 1 and q = j − 1 turns the paper subscript i + j − 2 into p + q and its coefficient j − i into q − p.",
+      "dependencies": "The entries use motzkinTriangle, integer multiplication and the finite row and column type. Skew-symmetry follows from the displayed formula.",
+      "hypotheses": "The row and column indices belong to Fin (2 * n), and the subtraction is over the integers, preserving its sign.",
+      "nonvacuity": "With n = 1 the matrix has two rows and columns, and the upper entry uses the positive column index 1.",
+      "quantifiers": "For every positive k and n the formula specifies all entries for independent row and column indices from 1 to 2n.",
+      "scope_and_credit": "This is the matrix of Section 6, Conjecture 9(i). Part (ii) uses the sum of adjacent entries in the same column.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the only normalized listing is the identity and the sum gives the upper off-diagonal entry.",
+      "clause": "signed-pfaffian",
+      "conclusion": "Each summand is the permutation sign times the product of the entries in its consecutive pairs, giving the Section 2 Pfaffian with its sign.",
+      "definitions": "The permutation positions 2i and 2i + 1 form a pair. The two filters select the unique increasing listing within each pair and sort the pairs by their first entries.",
+      "dependencies": "The definition uses the permutation sign on a finite ordered index set and multiplication in a commutative ring, instantiated as the integers for this target.",
+      "hypotheses": "Swapping pair endpoints in a skew matrix negates both the permutation sign and the entry. Reordering pair blocks has even parity.",
+      "nonvacuity": "For every positive n the identity permutation gives one normalized listing, and every pair partition has the required representative.",
+      "quantifiers": "The sum ranges over every partition of the 2n indices into n pairs, and each summand uses precisely those n entries.",
+      "scope_and_credit": "Section 2 defines the Pfaffian and fixes the permutation sign. The target uses this convention for the matrix in Conjecture 9(i).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target excludes n = 0 and k = 0, and includes k = 1, the previously proved ordinary Motzkin column.",
+      "clause": "universal-equality",
+      "conclusion": "The target states the affirmative conjectural equality for all eligible parameters. A disproof establishes the negation of that same universal equality.",
+      "definitions": "The left expression is the signed integer Pfaffian coerced to the rationals, and printedValue is the rational function given by the three printed cases.",
+      "dependencies": "The statement depends on the finite path count, skew matrix, signed matching sum and three-case value defined in this file.",
+      "hypotheses": "The two strict positivity conditions are the hypotheses on the parameters. Divisibility and parity occur within the value definition.",
+      "nonvacuity": "The domain includes k = n = 1 and also higher k such as k = n = 2, which is the witness in the fixed TrureTuring result.",
+      "quantifiers": "Conjecture 9 begins with arbitrary positive integers n and k. The Lean proposition universally quantifies the same two independent parameters.",
+      "scope_and_credit": "Masao Ishikawa and Christoph Koutschan state Conjecture 9(i) in Section 6. Their Theorem 2 covers k = 1. The fixed TrureTuring result supplies the later refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n = k the outer product has a single index zero. For k = 1 the inner product has a single index zero.",
+      "clause": "divisible-branch",
+      "conclusion": "The rational factor 4ki + 2j + k matches the first product with the indices renamed a and b in the manuscript.",
+      "definitions": "Natural divisibility makes the natural quotient equal to m. The ranges enumerate the two intervals 0 to m − 1 and 0 to k − 1.",
+      "dependencies": "The branch uses natural divisibility and quotient for the bounds and rational arithmetic for the factors.",
+      "hypotheses": "The guard k ∣ n is equivalent to the printed condition because k is positive. This branch applies for both parities of k.",
+      "nonvacuity": "For every positive k the choice n = k satisfies this guard and makes the two index intervals nonempty.",
+      "quantifiers": "This branch gives the value for every positive pair k,n for which m = n/k is integral.",
+      "scope_and_credit": "The product belongs to Conjecture 9(i), PDF p. 6 left column. The paper identifies the k = 1 case with Theorem 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive odd k, every reciprocal index has 2j at most k − 1, so all its denominators are nonzero. At k = 1 this product is empty.",
+      "clause": "odd-shifted-branch",
+      "conclusion": "The two products have the exact rational factors 1/(2j−k) and 4ki+2j−k with their original bounds and signs.",
+      "definitions": "Natural division by 2 computes the floor, Finset.Icc includes both endpoints, and the outer range runs from zero through m − 1.",
+      "dependencies": "The implementation uses rational arithmetic for reciprocal and signed factors and natural arithmetic for parity, divisibility and bounds.",
+      "hypotheses": "The guard requires odd k and divisibility of the shifted numerator, giving the exact quotient. Earlier branch precedence is valid at the only overlap k = 1.",
+      "nonvacuity": "The pair k = 3 and n = 2 reaches this branch with shifted numerator 3 and quotient 1.",
+      "quantifiers": "For each positive odd k and positive n satisfying the shifted divisibility condition, the printed product uses m = (n + ⌊k/2⌋)/k.",
+      "scope_and_credit": "This is the second product in Section 6, Conjecture 9(i). Its odd guard and factors are those printed in the left column.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even k reaches this branch whenever divisibility of n fails. Odd k reaches it when neither divisibility condition holds.",
+      "clause": "zero-branch",
+      "conclusion": "The claimed value in this case is exactly zero for the same signed Pfaffian of the same matrix.",
+      "definitions": "The final else returns the rational zero after both displayed guards have been tested.",
+      "dependencies": "The zero case uses the same guards and rational codomain as the two product cases, with the entries set by the same skew matrix definition.",
+      "hypotheses": "The residual condition is failure of k dividing n and failure of the conjunction of oddness and shifted divisibility.",
+      "nonvacuity": "The pair k = 2 and n = 1 reaches the final else because divisibility fails and k is even.",
+      "quantifiers": "Every positive k,n outside the two printed product conditions belongs to the zero case.",
+      "scope_and_credit": "The final sentence of Conjecture 9(i) on PDF p. 6 explicitly specifies zero in all other cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the reciprocal interval 1 through 0 is empty, and the two inner products each have one factor despite their different starting indices.",
+      "clause": "overlap-and-codomain",
+      "conclusion": "At k = 1 both printed cases give the product of 4i + 1 from i = 0 to n − 1, so branch priority preserves their common value.",
+      "definitions": "With both quotients integral, k divides the difference ⌊k/2⌋. For k > 1 this difference lies strictly between 0 and k.",
+      "dependencies": "Finite products have empty value one. The rational codomain accommodates signed fractions and the canonical cast of the integer Pfaffian.",
+      "hypotheses": "Positivity ensures the quotient conditions have their usual meaning. The odd guard guarantees nonzero denominators in the reciprocal product.",
+      "nonvacuity": "All positive n realize the overlap at k = 1. Positive instances such as k = 3, n = 2 realize the second product alone.",
+      "quantifiers": "For every positive n both printed product conditions are simultaneously true only for k = 1.",
+      "scope_and_credit": "The priority convention in the manuscript implements the coinciding printed values and agrees with the authors’ k = 1 Theorem 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dafa4f95b4fa823a9414eb5b3d686f7ff5fe64e12ebd80c4657c69f7cfc2fd78",
+  "repository": "lean4human/L4H-20261209-153526-6F95-IshikawaKoutschanMotzkinTrianglePfaffian9i",
+  "reviewer_operation": "site-review-SQAH17RX-acN_xbD1LSf3xXjA5DExJFDh78DXtZC-Vk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete affirmative universal equality of Section 6, Conjecture 9(i), is present. The path endpoint and steps, the matrix reindexing and diagonal, the signed matching sum, and each of the two products and the residual zero are accounted for. The branch overlap preserves the common value at k = 1. The paper proves that case in Theorem 2, and its general printed part (i) supplies the conjecture target.",
+  "source_digest": "1eaf5455fe89899c739d7bf86416994198caa7cf1823449d34fff43b04be8c5c",
+  "target_id": "proposition"
+}
