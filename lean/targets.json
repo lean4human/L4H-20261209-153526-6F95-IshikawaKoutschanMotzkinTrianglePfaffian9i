@@ -24,6 +24,30 @@
           "value": "猜想用 Motzkin 三角形的一列构造反对称矩阵，并预测其 Pfaffian 的带符号值。它给出零值的同余类及其余情形的乘积公式，推广普通 Motzkin 数的求值。"
         }
       },
+      "review": {
+        "boundary_cases": "At paper index zero the matrix coefficient is zero. At k = 1 the product branches coincide. The shifted branch has nonzero denominators by oddness, and all empty products equal one.",
+        "correspondence": {
+          "conclusion": "The signed Pfaffian of the displayed skew matrix equals the full three-case value as a rational number for every positive k and n.",
+          "correspondence": "Zero-based matrix indices preserve the paper subscript and signed coefficient. The two pairing filters give one signed term per pair partition. Inclusive and half-open index sets reproduce the exact product bounds.",
+          "definitions": "Section 2 defines the Pfaffian. Section 3 specifies the Motzkin step set and height constraint. Section 6 equation (10) and the paragraph before the conjecture identify the path endpoint and column.",
+          "hypotheses": "Positive natural numbers encode the positive integers k and n. The divisibility and parity tests select the printed formula under those positivity hypotheses.",
+          "reviewer": "site-review-SQAH17RX-acN_xbD1LSf3xXjA5DExJFDh78DXtZC-Vk",
+          "scope": "The target is the printed universal part (i). Section 6 places part (ii) in the right column and introduces it with a separate formula for sums of neighboring column entries.",
+          "source_statement": "arXiv:1201.5253v2, Section 6, Conjecture 9(i), PDF page 6 left column, from its positive-integer hypothesis through the final zero case."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite sums, matrices, finite permutations and arithmetic. The proof citation refers separately to the fixed upstream TrureTuring result.",
+        "domains": "The parameters, path counts and bounds are natural numbers, prefixes and matrix entries are over the integers, and the matching sum is cast to the rationals before comparison.",
+        "evidence": {
+          "audit_sha256": "ac4d15f7bb4378e527da7e08ad3081e58385f8e67201f63713ee6bcdbb09b5bc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dafa4f95b4fa823a9414eb5b3d686f7ff5fe64e12ebd80c4657c69f7cfc2fd78"
+        },
+        "nonvacuity": "The quantified domain contains every positive pair. The choices (2,2), (3,2) and (2,1) realize the first product, the odd shifted product and the residual zero case, respectively.",
+        "preparer": "site-publication-7ee86ea73696b602040ce4c9fc48afde7cf30567",
+        "reviewer": "site-review-SQAH17RX-acN_xbD1LSf3xXjA5DExJFDh78DXtZC-Vk",
+        "source_sha256": "1eaf5455fe89899c739d7bf86416994198caa7cf1823449d34fff43b04be8c5c",
+        "target_digest": "d08b4ab9c3958dc9cda723be62d7fd56c24461c97870bf6b0b7a54dc2a904366"
+      },
       "source": {
         "authors": [
           "Masao Ishikawa",
@@ -35,7 +59,7 @@
         "revision": "7ee86ea73696b602040ce4c9fc48afde7cf30567",
         "sha256": "1eaf5455fe89899c739d7bf86416994198caa7cf1823449d34fff43b04be8c5c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d08b4ab9c3958dc9cda723be62d7fd56c24461c97870bf6b0b7a54dc2a904366"
     }
   }
